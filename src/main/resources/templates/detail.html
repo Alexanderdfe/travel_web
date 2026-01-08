@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${tour.title}">景点详情</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <style>
+        /* 让右侧预订卡片滚动时固定 */
+        .sticky-booking {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        .feature-icon {
+            font-size: 1.5rem;
+            color: #0d6efd;
+        }
+        .nav-tabs .nav-link.active {
+            font-weight: bold;
+            border-top: 3px solid #0d6efd;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/"><i class="bi bi-airplane-engines-fill"></i> 快乐旅游网</a>
+        <div class="collapse navbar-collapse justify-content-end">
+            <span class="navbar-text text-white">
+                <i class="bi bi-person-circle"></i> 欢迎您，游客
+            </span>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">首页</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="${tour.title}">当前景点</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+        <div class="col-lg-8">
+
+            <h1 class="fw-bold mb-2" th:text="${tour.title}">景点标题</h1>
+            <div class="mb-4 text-muted">
+                <span class="me-3"><i class="bi bi-geo-alt-fill text-danger"></i> 热门目的地</span>
+                <span class="me-3"><i class="bi bi-star-fill text-warning"></i> 4.9分 (200+ 评价)</span>
+                <span><i class="bi bi-clock"></i> 5天4晚</span>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4 overflow-hidden">
+                <img th:src="${tour.imageUrl}" class="img-fluid w-100" alt="景点图片" style="max-height: 450px; object-fit: cover;">
+            </div>
+
+            <div class="row text-center mb-5 bg-white p-3 rounded shadow-sm mx-0">
+                <div class="col-3 border-end">
+                    <div class="feature-icon mb-1"><i class="bi bi-shield-check"></i></div>
+                    <small>无购物</small>
+                </div>
+                <div class="col-3 border-end">
+                    <div class="feature-icon mb-1"><i class="bi bi-bus-front"></i></div>
+                    <small>专车接送</small>
+                </div>
+                <div class="col-3 border-end">
+                    <div class="feature-icon mb-1"><i class="bi bi-translate"></i></div>
+                    <small>中文导游</small>
+                </div>
+                <div class="col-3">
+                    <div class="feature-icon mb-1"><i class="bi bi-bag-check"></i></div>
+                    <small>赠旅游险</small>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom-0">
+                    <ul class="nav nav-tabs card-header-tabs" id="tourTab" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active text-dark" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc" type="button">景点介绍</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link text-dark" id="plan-tab" data-bs-toggle="tab" data-bs-target="#plan" type="button">行程安排</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link text-dark" id="notice-tab" data-bs-toggle="tab" data-bs-target="#notice" type="button">预订须知</button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body p-4">
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active" id="desc" role="tabpanel">
+                            <h5 class="fw-bold mb-3">产品特色</h5>
+                            <p class="card-text lead" th:text="${tour.description}">描述...</p>
+                            <p class="text-muted">（此处为静态填充文本）这里可以放置更多关于该景点的详细HTML内容。例如：精选五星级酒店住宿，从早到晚的贴心服务，让您的旅程无忧无虑。</p>
+                            <img src="https://dummyimage.com/800x200/eee/aaa&text=Detailed+Description+Banner" class="img-fluid rounded mt-3">
+                        </div>
+
+                        <div class="tab-pane fade" id="plan" role="tabpanel">
+                            <div class="vstack gap-4">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0 text-center" style="width: 50px;">
+                                        <div class="badge bg-primary rounded-pill p-2">Day 1</div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="fw-bold">抵达目的地 - 专车接机 - 入住酒店</h6>
+                                        <p class="small text-muted mb-0">全天自由活动，不含餐。</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0 text-center" style="width: 50px;">
+                                        <div class="badge bg-primary rounded-pill p-2">Day 2</div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="fw-bold">核心景区深度游</h6>
+                                        <p class="small text-muted mb-0">早餐后前往市中心，参观地标性建筑，午餐品尝当地特色美食。</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0 text-center" style="width: 50px;">
+                                        <div class="badge bg-secondary rounded-pill p-2">...</div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <p class="text-muted">更多行程详情预订后可见。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="notice" role="tabpanel">
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle-fill"></i> <strong>重要提示：</strong> 请确保您的护照有效期在6个月以上。
+                            </div>
+                            <h6>退改规则</h6>
+                            <ul class="small text-muted">
+                                <li>出行前7天可免费取消。</li>
+                                <li>出行前3天取消收取50%费用。</li>
+                                <li>出行当天不可取消。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow border-0 sticky-booking">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted">特惠价格</span>
+                        <h2 class="text-danger fw-bold mb-0">¥ <span th:text="${tour.price}"></span></h2>
+                    </div>
+
+                    <hr>
+
+                    <form action="/book" method="post">
+                        <input type="hidden" name="tourId" th:value="${tour.id}">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">出发日期</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small">出行人数</label>
+                            <select class="form-select">
+                                <option>1人</option>
+                                <option selected>2人</option>
+                                <option>3人</option>
+                                <option>4人+</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-danger btn-lg fw-bold shadow-sm">
+                                立即预订
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <small class="text-muted"><i class="bi bi-telephone"></i> 咨询热线: 400-888-8888</small>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-light text-center small text-muted">
+                    <i class="bi bi-check-circle-fill text-success"></i> 官方自营 · 品质保障
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
